@@ -38,23 +38,33 @@ db.connect((err) => {
   console.log("Connesso al database MySQL con successo");
 });
 
-//endpoint POST /api/login: verifica le credenziali dell'utente e restituisce un messaggio di successo o errore
+// Endpoint POST /api/login: verifica le credenziali dell'utente e restituisce l'esito in JSON
 app.post("/api/login", (req, res) => {
-  //estrae email e password dal corpo della richiesta inviata dal frontend (client)
+  // Estrae email e password (pw) dal corpo della richiesta inviata dal client
   const { email, pw } = req.body;
-  //query per prevenire attacchi di tipo SQL injection, selezionando l'id, l'email e il ruolo dell'utente dal database se le credenziali corrispondono (no pw)
+
+  // Controlla che entrambi i campi siano presenti; se manca uno dei due, risponde con 400 (Bad Request)
+  if (!email || !pw) {
+    return res.status(400).json({
+      successo: false,
+      messaggio: "Email e password sono obbligatorie",
+    });
+  }
+
+  // Query parametrica (con ?) per prevenire SQL injection: recupera i dati utente (escludendo la password)
   const query =
     "SELECT id, nome, email, ruolo FROM utenti WHERE email = ? AND pw = ?";
 
+  // Esegue la query sul database passando email e pw come parametri
   db.query(query, [email, pw], (err, results) => {
-    //se c'è un errore lato db/query risponde con un messaggio di errore e codice 500 (Internal Server Error)
+    // Se si verifica un errore sul database o sulla query, risponde con codice 500 (Internal Server Error)
     if (err) return res.status(500).json({ errore: err.message });
 
-    //se viene trovato almeno un utente corrispondente alle credenziali inviate, risponde con un oggetto JSON contenente successo:
-    // true e i dati dell'utente (id, email, ruolo). Altrimenti, risponde con successo: false e un messaggio di errore (unauthorized).
+    // Se trova un utente corrispondente, restituisce successo: true insieme ai dati dell'utente
     if (results.length > 0) {
       res.json({ successo: true, utente: results[0] });
     } else {
+      // Altrimenti risponde con 401 (Unauthorized) e messaggio di credenziali non valide
       res
         .status(401)
         .json({ successo: false, messaggio: "Credenziali non valide" });
@@ -69,52 +79,6 @@ app.get("/api/aule", (req, res) => {
     if (err) return res.status(500).json({ errore: err.message });
     //restituisce l'elenco delle aule in formato JSON al frontend (client) che ha effettuato la richiesta GET
     res.json(results);
-  });
-});
-
-//definisce l'endpoint post /api/login per autenticare un utente. Riceve email e password dal corpo della richiesta,
-// verifica che siano presenti e poi esegue una query sul database per controllare le credenziali. Se le credenziali sono valide,
-// restituisce i dati dell'utente; altrimenti, restituisce un messaggio di errore.
-app.post("/api/login", (req, res) => {
-  const { email, pw } = req.body;
-
-  //controlla che i campi email e password siano stati forniti nella richiesta. Se uno dei due è mancante,
-  // risponde con un messaggio di errore e codice 400 (Bad Request).
-  if (!email || !pw) {
-    return res.status(400).json({
-      messaggio: "Email e password sono obbligatorie",
-    });
-  }
-
-  //query con ? per prevenire attacchi di tipo SQL injection, selezionando l'id, il nome, l'email e il ruolo dell'utente dal database
-  // se le credenziali corrispondono
-  const sql =
-    "SELECT id, nome, email, ruolo FROM utenti WHERE email = ? AND pw = ? ";
-
-  //esegue la query sul daatabase passando email e pw come param al posto dei segnaposto ?
-  db.query(sql, [email, pw], (err, results) => {
-    //gestisce eventuali errorri lato db/server rispondendo con un messaggio di errore e codice 500 (Internal Server Error)
-    if (err) {
-      console.error("Errore nella query di login: ", err);
-      return res.status(500).json({
-        messaggio: "Errore interno del server durante il login",
-      });
-    }
-
-    //se non viene trovato alcun record corrispondente significa che le credenziali non sono valide
-    if (results.length === 0) {
-      return res.status(401).json({
-        messaggio: "Credenziali non valide",
-      });
-    }
-
-    //prende il primo e unico record trovato (dovrebbe esserci al massimo un utente con quelle credenziali)
-    // e lo restituisce al frontend con i dati utente
-    const utente = results[0];
-    return res.status(200).json({
-      messaggio: "Login effettuato con successo",
-      utente: results[0],
-    });
   });
 });
 
