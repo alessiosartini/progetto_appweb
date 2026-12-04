@@ -5,21 +5,29 @@ const mysql = require("mysql2");
 
 //Inizializza l'applicazione express e definisce la porta su cui il server ascolterà le richieste
 const app = express();
-const port = 3000;
+// Inizializza l'applicazione express e definisce la porta su cui il server ascolterà le richieste
+const port = process.env.PORT || 3000;
 
 //middleware: permette al server di leggere i dati in formato JSON inviati dal client nelle richieste (es POST, PUT)
 app.use(express.json());
 //middleware: rende accessibili al browser i file statici del frontend (html, css, js) presenti nella cartella public
 app.use(express.static("public"));
 
-//configura i parametri di connessione al database mysql locale
-const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "1234",
-  database: "db_aule_studio",
-  dateStrings: true,
-});
+// configura i parametri di connessione al database mysql (variabili d'ambiente in cloud, fallback in locale)
+const dbConfig = {
+  host: process.env.DB_HOST || "localhost",
+  port: Number(process.env.DB_PORT) || 3306,
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "1234",
+  database: process.env.DB_NAME || "db_aule_studio",
+  dateStrings: true, //per restituire le date in formato stringa invece che in formato Date di JS
+};
+
+if (process.env.DB_SSL === "true") {
+  dbConfig.ssl = { rejectUnauthorized: false };
+}
+
+const db = mysql.createConnection(dbConfig);
 
 //avvia la connessione al db e stampa un messaggio di conferma nel terminale in caso di successo o un messaggio di errore in caso di fallimento
 db.connect((err) => {
@@ -132,7 +140,7 @@ app.get("/api/prenotazioni", (req, res) => {
   }
 
   //ordina i ris per data e fascia oraria crescenti
-  sql += "ORDER BY p.data_prenotazione ASC, p.fascia_oraria ASC";
+  sql += " ORDER BY p.data_prenotazione ASC, p.fascia_oraria ASC";
 
   //esegue la query su MySql tramite la conn "db"
   db.query(sql, params, (err, results) => {
@@ -290,5 +298,5 @@ app.delete("/api/prenotazioni/:id", (req, res) => {
 });
 
 app.listen(port, () => {
-  console.log(`Server avviato su http://localhost:${port}`);
+  console.log(`Server avviato sulla porta ${port}`);
 });
