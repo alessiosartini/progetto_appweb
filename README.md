@@ -25,7 +25,7 @@ L'applicazione adotta un'architettura **client-server a tre livelli** (Frontend,
 
 ### Frontend
 - **Single Page Application (SPA)** in HTML5, CSS3 e Vanilla JavaScript (servita staticamente dalla cartella `public/`):
-  - **Gestione autenticazione e sessione:** form di login con salvataggio dello stato dell'utente autenticato in `localStorage` e funzione di logout.
+  - **Gestione autenticazione e sessione:** form di login con salvataggio dello stato dell'utente autenticato in `sessionStorage` e funzione di logout.
   - **Interfaccia dinamica:** aggiornamento reattivo del DOM tramite richieste asincrone (`fetch`) verso le API del backend, senza ricaricamento della pagina.
 
 ### Backend
@@ -48,7 +48,7 @@ L'applicazione adotta un'architettura **client-server a tre livelli** (Frontend,
  
 ## Sviluppi futuri
 - **Registrazione utenti dedicata (`POST /api/register`):** aggiunta di un flusso separato di registrazione per creare nuovi account nel database controllando l'univocità dell'email, mantenendo distinto il login (`POST /api/login`).
-- **Sessioni e autenticazione lato server:** introduzione di una sessione sul backend (ad esempio tramite cookie/sessioni server o token) al posto del solo salvataggio dello stato utente sul browser (`sessionStorage`/`localStorage`), per rendere ancora più sicure le verifiche sui permessi di eliminazione (`DELETE /api/prenotazioni/:id`).
+- **Sessioni e autenticazione lato server:** introduzione di una sessione sul backend (ad esempio tramite cookie/sessioni server o token) al posto del solo salvataggio dello stato utente sul browser (`sessionStorage`), per rendere ancora più sicure le verifiche sui permessi di eliminazione (`DELETE /api/prenotazioni/:id`).
 - **Gestione avanzata dei ruoli (`studente`, `docente`, `admin`):** estensione dei permessi per consentire a ruoli dedicati o amministratori una gestione più ampia delle prenotazioni o delle aule.
 - **Gestione del catalogo aule e filtri:** possibilità di aggiungere/modificare aule direttamente dall'interfaccia o filtrare le disponibilità per aula, data o fascia oraria.
 - **Configurazione tramite variabili d'ambiente (`.env`):** spostamento dei parametri di connessione al database MySQL e della porta del server in variabili d'ambiente per evitare credenziali cablate nel codice.
