@@ -6,9 +6,9 @@
 Applicazione web per la gestione e la prenotazione delle aule studio universitarie dedicata agli studenti, con autenticazione, consultazione delle aule, creazione e annullamento delle prenotazioni e tutela della privacy sulle email degli altri utenti.
 
 ## Panoramica
-Gestore Aule Studio è una web application pensata per semplificare la vita quotidiana degli studenti universitari nella ricerca e prenotazione di un posto o di uno spazio in aula studio. Dopo aver effettuato l'accesso con il proprio account, lo studente può consultare rapidamente le aule disponibili e verificare quali fasce orarie risultano già occupate. Quando vuole riservare uno spazio per studiare, compila il form scegliendo aula, data e fascia oraria, mentre il sistema controlla che non ci siano sovrapposizioni.
+Gestore Aule Studio è una web application pensata per semplificare la vita quotidiana degli studenti universitari nella ricerca e prenotazione di un posto o di uno spazio in aula studio. Dopo aver effettuato l'accesso con il proprio account, lo studente può consultare rapidamente le aule disponibili e verificare quali fasce orarie risultano già occupate. Quando vuole riservare uno spazio per studiare, compila il form scegliendo aula, data e fascia oraria, mentre il sistema controlla che non ci siano sovrapposizioni. Per rendere l'applicazione semplice da distribuire e isolata rispetto all'ambiente di esecuzione, il progetto è containerizzato tramite Docker a partire da un'immagine leggera basata su Node.js (node:22-alpine) e pubblicata su Docker Hub. Il database relazionale MySQL è ospitato esternamente su Filess.io, così da separare la persistenza dei dati dall'istanza applicativa e consentire l'esecuzione del servizio in cloud su Render tramite configurazione tramite variabili d'ambiente.
 
-**Demo online:**(https://gestore-aule-studio-latest.onrender.com) *(su piano gratuito il primo avvio dopo inattività può richiedere qualche secondo)*.
+**Demo online:**[https://gestore-aule-studio-latest.onrender.com](https://gestore-aule-studio-latest.onrender.com) *(su piano gratuito il primo avvio dopo inattività può richiedere qualche secondo)*.
 
 ## Funzionalità principali
 - Effettuare il login e gestire la propria sessione.
@@ -16,26 +16,29 @@ Gestore Aule Studio è una web application pensata per semplificare la vita quot
 - Prenotare un'aula per una data e una fascia oraria (con controllo lato server contro le sovrapposizioni).
 - Visualizzare le prenotazioni registrate (mostrando la propria email e il tasto **Annulla** solo sulle proprie prenotazioni, mentre nasconde l'email degli altri studenti).
 - Annullare una propria prenotazione con verifica lato server.
+- Containerizzare l'applicazione con Docker (node:22-alpine) e distribuirla tramite immagine su Docker Hub e Web Service su Render.
+- Collegare l'applicazione a un database MySQL esterno ospitato su Filess.io tramite variabili d'ambiente per la gestione e la persistenza dei dati.
 
 ## Stack tecnologico
 - **Frontend:** HTML5, CSS3, JavaScript (SPA in `public/`)
 - **Backend:** Node.js, Express (`server.js`)
 - **Database:** MySQL (`mysql2`)
+- **Containerizzazione e Deploy:** Docker (`node:22-alpine`), Docker Hub, Render e database MySQL remoto su Filess.io.
 
 ## Architettura
 L'applicazione adotta un'architettura **client-server a tre livelli** (Frontend, Backend REST API e Database relazionale) per garantire semplicità di manutenzione, chiara separazione delle responsabilità e scalabilità:
 
 ### Frontend
 - **Single Page Application (SPA)** in HTML5, CSS3 e Vanilla JavaScript (servita staticamente dalla cartella `public/`):
-  - **Gestione autenticazione e sessione:** form di login con salvataggio dello stato dell'utente autenticato in `sessionStorage` e funzione di logout.
-  - **Interfaccia dinamica:** aggiornamento reattivo del DOM tramite richieste asincrone (`fetch`) verso le API del backend, senza ricaricamento della pagina.
+- **Gestione autenticazione e sessione:** form di login con salvataggio dello stato dell'utente autenticato in `sessionStorage` e funzione di logout.
+- **Interfaccia dinamica:** aggiornamento reattivo del DOM tramite richieste asincrone (`fetch`) verso le API del backend, senza ricaricamento della pagina.
 
 ### Backend
 - **Server REST API** sviluppato in **Node.js** con framework **Express** (`server.js`):
-  - **Middleware integrati:** gestione automatica del parsing JSON (`express.json()`) ed erogazione dei file statici del frontend (`express.static('public')`).
-  - **Servizio Autenticazione (`POST /api/login`):** verifica delle credenziali utente sul database tramite query parametriche.
-  - **Servizio Aule (`GET /api/aule`):** recupero dell'elenco completo delle aule studio disponibili.
-  - **Servizio Prenotazioni (`GET`, `POST`, `DELETE /api/prenotazioni`):** lettura delle prenotazioni con `JOIN` sulle aule, controllo preventivo contro le sovrapposizioni (stato `409 Conflict`) e verifica lato server dell'identità del proprietario prima dell'eliminazione (stato `403 Forbidden`).
+- **Middleware integrati:** gestione automatica del parsing JSON (`express.json()`) ed erogazione dei file statici del frontend (`express.static('public')`).
+- **Servizio Autenticazione (`POST /api/login`):** verifica delle credenziali utente sul database tramite query parametriche.
+- **Servizio Aule (`GET /api/aule`):** recupero dell'elenco completo delle aule studio disponibili.
+- **Servizio Prenotazioni (`GET`, `POST`, `DELETE /api/prenotazioni`):** lettura delle prenotazioni con `JOIN` sulle aule, controllo preventivo contro le sovrapposizioni (stato `409 Conflict`) e verifica lato server dell'identità del proprietario prima dell'eliminazione (stato `403 Forbidden`).
 
 ### Design e interfaccia (`public/style.css`)
 - **Layout responsive:** impaginazione centrata con adattamento tramite media query (`max-width: 640px`) per la consultazione da desktop e smartphone.
@@ -43,10 +46,11 @@ L'applicazione adotta un'architettura **client-server a tre livelli** (Frontend,
 - **Stati visivi:** stili dedicati a pulsanti principali e di annullamento (`.btn-annulla`), focus sui campi e messaggi di stato o errore.
 
 ### Database
-- **Database relazionale MySQL** (`db_aule_studio`) gestito tramite il driver `mysql2`:
-  - **Tabella `utenti`:** anagrafica e credenziali degli studenti abilitati all'accesso.
-  - **Tabella `aule`:** catalogo delle aule studio con capienza e ubicazione.
-  - **Tabella `prenotazioni`:** registro delle prenotazioni collegate alle aule tramite chiave esterna (`FOREIGN KEY` su `aula_id` con `ON DELETE CASCADE`) e query parametriche (`?`) per prevenire SQL injection.
+- Database relazionale MySQL gestito tramite il driver mysql2, ospitato esternamente su Filess.io per mantenere separata la persistenza dei dati dall'istanza applicativa in cloud e configurato tramite variabili d'ambiente (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD).
+- Inizializzazione e popolamento tramite database.sql: script SQL per creare le tabelle e inserire i dati iniziali di prova.
+- **Tabella `utenti`:** anagrafica e credenziali degli studenti abilitati all'accesso.
+- **Tabella `aule`:** catalogo delle aule studio con capienza e ubicazione.
+- **Tabella `prenotazioni`:** registro delle prenotazioni collegate alle aule tramite chiave esterna (`FOREIGN KEY` su `aula_id` con `ON DELETE CASCADE`) e query parametriche (`?`) per prevenire SQL injection.
  
 ## Sviluppi futuri
 - **Registrazione utenti dedicata (`POST /api/register`):** aggiunta di un flusso separato di registrazione per creare nuovi account nel database controllando l'univocità dell'email, mantenendo distinto il login (`POST /api/login`).
@@ -59,6 +63,7 @@ L'applicazione adotta un'architettura **client-server a tre livelli** (Frontend,
 - `server.js` — Server Express, connessione al database MySQL ed endpoint REST API (`/api/login`, `/api/aule`, `/api/prenotazioni`)
 - `public/` — Interfaccia web (`index.html`, `style.css`, `app.js`)
 - `database.sql` — Script SQL per la creazione del database e delle tabelle
+- `Dockerfile` / `.dockerignore` — Configurazione per la containerizzazione dell'applicazione con Node.js
 - `package.json` / `package-lock.json` — Dipendenze e configurazione del progetto Node.js
 - `.gitignore` — File e cartelle esclusi dal versionamento (es. `node_modules/`)
 
