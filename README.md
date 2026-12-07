@@ -8,6 +8,8 @@ Applicazione web per la gestione e la prenotazione delle aule studio universitar
 ## Panoramica
 Gestore Aule Studio è una web application pensata per semplificare la vita quotidiana degli studenti universitari nella ricerca e prenotazione di un posto o di uno spazio in aula studio. Dopo aver effettuato l'accesso con il proprio account, lo studente può consultare rapidamente le aule disponibili e verificare quali fasce orarie risultano già occupate. Quando vuole riservare uno spazio per studiare, compila il form scegliendo aula, data e fascia oraria, mentre il sistema controlla che non ci siano sovrapposizioni.
 
+**Demo online:**(https://gestore-aule-studio-latest.onrender.com) *(su piano gratuito il primo avvio dopo inattività può richiedere qualche secondo)*.
+
 ## Funzionalità principali
 - Effettuare il login e gestire la propria sessione.
 - Consultare l'elenco delle aule studio disponibili.
