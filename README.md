@@ -1,7 +1,6 @@
 # Gestore Aule Studio
 
-<img width="1024" height="572" alt="immagine" src="https://github.com/user-attachments/assets/73fdadc2-4350-4756-b2e9-92d3157ef814" />
-
+<img width="1317" height="736" alt="immagine" src="https://github.com/user-attachments/assets/22126524-2333-491d-93c0-3c343aaa0abe" />
 
 
 Applicazione web per la gestione e la prenotazione delle aule studio universitarie dedicata agli studenti, con autenticazione, consultazione delle aule, creazione e annullamento delle prenotazioni e tutela della privacy sulle email degli altri utenti.
