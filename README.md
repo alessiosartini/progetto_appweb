@@ -16,8 +16,6 @@ Gestore Aule Studio è una web application pensata per semplificare la vita quot
 - Prenotare un'aula per una data e una fascia oraria (con controllo lato server contro le sovrapposizioni).
 - Visualizzare le prenotazioni registrate (mostrando la propria email e il tasto **Annulla** solo sulle proprie prenotazioni, mentre nasconde l'email degli altri studenti).
 - Annullare una propria prenotazione con verifica lato server.
-- Containerizzare l'applicazione con Docker (node:22-alpine) e distribuirla tramite immagine su Docker Hub e Web Service su Render.
-- Collegare l'applicazione a un database MySQL esterno ospitato su Filess.io tramite variabili d'ambiente per la gestione e la persistenza dei dati.
 
 ## Stack tecnologico
 - **Frontend:** HTML5, CSS3, JavaScript (SPA in `public/`)
