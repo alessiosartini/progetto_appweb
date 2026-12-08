@@ -73,7 +73,19 @@ Una volta compilata, l'immagine viene pubblicata su Docker Hub (`alessiosartini/
 - `README.md` — Documentazione del progetto, architettura e istruzioni di avvio
 
 ## Installazione e avvio
+
+### 1. Avvio in locale da zero (Node.js + MySQL)
 1. Clona il repository e spostati nella cartella del progetto:
    ```bash
    git clone [https://github.com/alessiosartini/progetto_appweb.git](https://github.com/alessiosartini/progetto_appweb.git)
    cd progetto_appweb
+
+2. Installa le dipendenze del progetto:
+   npm install
+3. Crea un file .env a partire da .env.example e imposta i parametri del tuo database MySQL (e opzionalmente PORT, default 3000):
+   cp .env.example .env
+4. Crea il database MySQL ed esegui lo script database.sql per generare le tabelle e inserire i dati iniziali.
+5. Avvia il server Express:
+   node server.js
+6. Apri il browser su http://localhost:3000.
+ 
