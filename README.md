@@ -43,8 +43,6 @@ L'applicazione viene impacchettata in un container Docker a partire da un'immagi
 
 Una volta compilata, l'immagine viene pubblicata su Docker Hub (`alessiosartini/gestore-aule-studio:latest`), rendendo l'applicazione portabile e riproducibile su qualsiasi ambiente senza dover installare manualmente Node.js o le librerie di progetto. In fase di esecuzione, il container rimane completamente *stateless* per quanto riguarda i dati applicativi: riceve le credenziali e l'indirizzo del database MySQL esterno ospitato su Filess.io (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`) tramite variabili d'ambiente, delegando la persistenza al database remoto e consentendo il deploy immediato come Web Service in cloud su Render.
 
-In fase di esecuzione, il container avvia il processo Node.js (`server.js`) e riceve i parametri di connessione al database MySQL esterno su Filess.io (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`) tramite variabili d'ambiente.
-
 ### Design e interfaccia (`public/style.css`)
 - **Layout responsive:** impaginazione centrata con adattamento tramite media query (`max-width: 640px`) per la consultazione da desktop e smartphone.
 - **Struttura a card e liste:** sezioni distinte per accesso, aule studio, form di prenotazione ed elenco delle prenotazioni registrate.
