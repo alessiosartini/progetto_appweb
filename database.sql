@@ -35,3 +35,5 @@ INSERT INTO aule (nome, capienza, ubicazione) VALUES
     ('Aula Magna Polo Scientifico', 120, 'Piano Terra - Edificio A'),
     ('Aula Studio Informatica 1', 30, 'Primo Piano - Edificio B'),
     ('Sala Lettura Biblioteca Centrale', 50, 'Secondo Piano - Polo Centrale');
+    
+    select * from prenotazioni;
