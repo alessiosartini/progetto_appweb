@@ -69,6 +69,8 @@ Una volta compilata, l'immagine viene pubblicata su Docker Hub (`alessiosartini/
 - `Dockerfile` / `.dockerignore` — Configurazione per la containerizzazione dell'applicazione con Node.js
 - `package.json` / `package-lock.json` — Dipendenze e configurazione del progetto Node.js
 - `.gitignore` — File e cartelle esclusi dal versionamento (es. `node_modules/`)
+- `.env.example` — Modello di riferimento per le variabili d'ambiente richieste dall'applicazione
+- `README.md` — Documentazione del progetto, architettura e istruzioni di avvio
 
 ## Installazione e avvio
 1. Clona il repository e spostati nella cartella del progetto:
