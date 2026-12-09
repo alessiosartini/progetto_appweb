@@ -98,3 +98,20 @@ Una volta compilata, l'immagine viene pubblicata su Docker Hub (`alessiosartini/
    docker push alessiosartini/gestore-aule-studio:latest
 3. Database MySQL esterno su Filess.io: crea/usa il database MySQL remoto e importa lo schema e i dati iniziali tramite database.sql.
 4. Deploy su Render: crea un nuovo Web Service su Render selezionando l'immagine esistente docker.io/alessiosartini/gestore-aule-studio:latest, imposta le variabili d'ambiente del database (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD) e avvia il deploy.
+
+## Verifica e credenziali di prova
+Per eseguire un controllo rapido di sintassi del backend e verificare la presenza dei file principali del progetto prima della build o dell'avvio:
+npm run check
+
+Per effettuare il login e testare l'applicazione (in locale dopo aver importato database.sql oppure sulla demo online) è possibile utilizzare uno degli account di test presenti nei dati iniziali:
+
+Email: marcoverdi@uni.it
+Password: password123, 
+oppure: 
+Email: giovannirossi@uni.it
+Password: password345
+
+(Credenziali fornite esclusivamente a scopo di test e dimostrazione; assicurati che coincidano con i record caricati dal tuo database.sql.)
+*(Prima di fare `git add README.md`, `git commit` e `git push`, controlla `database.sql` per verificare che l'account di test riporti esattamente quell'email e password.)*
+
+
