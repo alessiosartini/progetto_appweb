@@ -55,6 +55,8 @@ Una volta compilata, l'immagine viene pubblicata su Docker Hub (`alessiosartini/
 - **Tabella `aule`:** catalogo delle aule studio con capienza e ubicazione.
 - **Tabella `prenotazioni`:** registro delle prenotazioni collegate alle aule tramite chiave esterna (`FOREIGN KEY` su `aula_id` con `ON DELETE CASCADE`) e query parametriche (`?`) per prevenire SQL injection.
 
+
+### Diagramma
 <img width="1344" height="756" alt="immagine" src="https://github.com/user-attachments/assets/d37c5770-f6df-475f-9f55-2af99e3677cc" />
 
  
