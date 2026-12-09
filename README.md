@@ -75,17 +75,26 @@ Una volta compilata, l'immagine viene pubblicata su Docker Hub (`alessiosartini/
 ## Installazione e avvio
 
 ### 1. Avvio in locale da zero (Node.js + MySQL)
-1. Clona il repository e spostati nella cartella del progetto:
-   ```bash
-   git clone [https://github.com/alessiosartini/progetto_appweb.git](https://github.com/alessiosartini/progetto_appweb.git)
-   cd progetto_appweb
-
-2. Installa le dipendenze del progetto:
-   npm install
-3. Crea un file .env a partire da .env.example e imposta i parametri del tuo database MySQL (e opzionalmente PORT, default 3000):
-   cp .env.example .env
-4. Crea il database MySQL ed esegui lo script database.sql per generare le tabelle e inserire i dati iniziali.
-5. Avvia il server Express:
-   node server.js
-6. Apri il browser su http://localhost:3000.
+ 1. Clona il repository e spostati nella cartella del progetto:
+    ```bash
+    git clone [https://github.com/alessiosartini/progetto_appweb.git](https://github.com/alessiosartini/progetto_appweb.git)
+    cd progetto_appweb
  
+ 2. Installa le dipendenze del progetto:
+    npm install
+ 3. Crea un file .env a partire da .env.example e imposta i parametri del tuo database MySQL (e opzionalmente PORT, default 3000):
+    cp .env.example .env
+ 4. Crea il database MySQL ed esegui lo script database.sql per generare le tabelle e inserire i dati iniziali.
+ 5. Avvia il server Express:
+    node server.js
+ 6. Apri il browser su http://localhost:3000.
+ 
+### 2. Build, push Docker (Google Cloud Shell -> Docker Hub) e deploy su Render (Filess.io)
+1. Build dell'immagine in Google Cloud Shell: apri Google Cloud Shell, entra nella cartella del progetto (cd progetto_appweb e git pull, oppure clona il  repository) e costruisci l'immagine a partire dal Dockerfile (node:22-alpine):
+   docker build -t gestore-aule-studio:latest .
+2. Tag e push su Docker Hub: autenticati su Docker Hub, assegna il tag all'immagine e caricala sul registry:
+   docker login -u alessiosartini
+   docker tag gestore-aule-studio:latest alessiosartini/gestore-aule-studio:latest
+   docker push alessiosartini/gestore-aule-studio:latest
+3. Database MySQL esterno su Filess.io: crea/usa il database MySQL remoto e importa lo schema e i dati iniziali tramite database.sql.
+4. Deploy su Render: crea un nuovo Web Service su Render selezionando l'immagine esistente docker.io/alessiosartini/gestore-aule-studio:latest, imposta le variabili d'ambiente del database (DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD) e avvia il deploy.
