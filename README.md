@@ -107,11 +107,14 @@ Per effettuare il login e testare l'applicazione (in locale dopo aver importato 
 
 Email: marcoverdi@uni.it
 Password: password123, 
+
 oppure: 
+
 Email: giovannirossi@uni.it
 Password: password345
 
 (Credenziali fornite esclusivamente a scopo di test e dimostrazione; assicurati che coincidano con i record caricati dal tuo database.sql.)
+
 *(Prima di fare `git add README.md`, `git commit` e `git push`, controlla `database.sql` per verificare che l'account di test riporti esattamente quell'email e password.)*
 
 
