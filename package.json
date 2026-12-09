@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+"scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "check": "node --check server.js && node -e \"const fs=require('fs'); for (const p of ['public/index.html','public/app.js','public/style.css','database.sql','.env.example','Dockerfile']) { if (!fs.existsSync(p)) { console.error('Manca:', p); process.exit(1); } } console.log('Controlli di base superati.');\""
   },
   "keywords": [],
   "author": "",
